@@ -1,0 +1,104 @@
+
+html,body{
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: hsl(47, 88%, 63%);
+}
+
+/* garante que só a imagem principal do card receba estas regras */
+.card > img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  display: block;
+  margin-bottom: 16px;
+}
+
+/* Card: borda, cantos e sombra offset (igual ao design) */
+.card {
+  background-color: hsl(0, 0%, 100%);
+  border: 1px solid hsl(0, 0%, 90%);
+  border-radius: 18px;         /* canto mais arredondado */
+  padding: 20px;
+  width: 320px;                /* aumenta um pouco para se aproximar do design */
+  box-shadow: 12px 12px 0 hsl(0, 0%, 7%); /* sombra nítida offset */
+  position: relative;
+}
+
+/* pequeno sombreamento extra abaixo para suavizar — opcional */
+.card::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: -8px;
+  bottom: -8px;
+  height: 6px;
+  background: rgba(0,0,0,0.06);
+  border-radius: 6px;
+  z-index: -1;
+}
+
+/* Tag e data */
+.tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  background-color: hsl(47,88%,63%);
+  border-radius: 6px;
+  padding: 6px 10px;
+  margin-bottom: 12px;
+}
+
+.date {
+  color: hsl(0, 0%, 7%);
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+/* Título */
+h1 {
+  font-size: 20px;
+  font-weight: 800;
+  color: hsl(0, 0%, 7%);
+  margin: 12px 0;
+}
+h1:hover {
+  color: hsl(47,88%,63%);
+  cursor: pointer;
+}
+
+/* Parágrafos */
+p {
+  font-size: 14px;
+  color: hsl(0, 0%, 50%);
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+/* --- Autor: garantir alinhamento e tamanho do avatar --- */
+.author {
+  display: flex;
+  align-items: center;
+  justify-content:flex-start; /* avatar à esquerda, nome à direita */
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* avatar específico (não afetado pelo seletor genérico img) */
+.author img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* nome do autor */
+.author span {
+  font-size: 13px;
+  font-weight: 800;
+  color: hsl(0, 0%, 7%);
+}
